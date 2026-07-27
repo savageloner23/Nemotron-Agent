@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nemotron-agent"
+version = "1.0.0"
+description = "Personal AI Coding Agent"
+readme = "README.md"
+requires-python = ">=3.10"
+
+dependencies = [
+    "openai",
+    "python-dotenv",
+    "rich",
+    "requests"
+]
+
+[project.scripts]
+nemotron = "app:main"
+nemo = "app:main"
+
+[tool.setuptools]
+py-modules = ["app"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = [
+    "core*",
+    "tools*",
+    "plugins*"
+]
